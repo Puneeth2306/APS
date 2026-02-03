@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Ayyappa Mart – Cart</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --green: #0db760;
+        --yellow: #ffb703;
+        --dark: #1c1c1c;
+        --light: #f6f6f6;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Poppins;
+      }
+
+      body {
+        background: var(--light);
+        color: var(--dark);
+        scroll-behavior: smooth;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+      .content {
+        flex: 1;
+      }
+
+      /* HEADER */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 30px;
+        background: #fff;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--green);
+      }
+      .logo img {
+        width: 100px;
+        height: 100px;
+        margin-right: 10px;
+        border-radius: 50%;
+      }
+      nav a {
+        margin-left: 20px;
+        text-decoration: none;
+        color: #333;
+        font-weight: 500;
+      }
+      nav a:hover {
+        color: var(--green);
+      }
+      .cart-link {
+        position: relative;
+      }
+      .cart-badge {
+        position: absolute;
+        top: -10px;
+        right: -10px;
+        background: #ff0000;
+        color: #fff;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.8rem;
+        font-weight: bold;
+      }
+
+      /* SECTIONS */
+      section {
+        padding: 70px 30px;
+      }
+      section h2 {
+        text-align: center;
+        font-size: 2.2rem;
+        margin-bottom: 40px;
+        animation: fadeUp 1s ease forwards;
+      }
+
+      /* CART */
+      .cart {
+        max-width: 900px;
+        margin: auto;
+      }
+      .cart-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #fff;
+        padding: 15px;
+        margin-bottom: 15px;
+        border-radius: 15px;
+        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+      }
+      .cart-controls button {
+        padding: 5px 10px;
+        margin: 0 5px;
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+      }
+      .btn {
+        margin-top: 10px;
+        padding: 9px 18px;
+        background: var(--green);
+        border: none;
+        border-radius: 25px;
+        color: #fff;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      .btn:hover {
+        transform: scale(1.05);
+        background: #099e52;
+      }
+
+      /* FOOTER */
+      footer {
+        background: #111;
+        color: #fff;
+        text-align: center;
+        padding: 20px;
+      }
+
+      /* ANIMATIONS */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="logo">
+        <img src="ayyappa-wallpapers-15.jpg" alt="Ayyappa Mart Logo" />
+        <!-- Replace with your actual logo URL -->
+        <h1>Ayyappa Mart</h1>
+      </div>
+      <nav>
+        <a href="index1.html">Home</a>
+        <a href="categories.html">Products</a>
+        <a href="cart.html" class="cart-link"
+          >Cart <span class="cart-badge" id="cartBadge">0</span></a
+        >
+        <a href="contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <div class="content">
+      <section id="cart">
+        <h2>Your Cart</h2>
+        <div class="cart" id="cartItems"></div>
+        <h3 style="text-align: center">Total: ₹<span id="total">0</span></h3>
+        <div style="text-align: center">
+          <button class="btn" onclick="window.location.href = 'payment.html'">
+            Proceed to Payment
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <footer>© 2026 Ayyappa Mart</footer>
+
+    <script>
+      const cartBox = document.getElementById("cartItems");
+      const totalEl = document.getElementById("total");
+      const cartBadge = document.getElementById("cartBadge");
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+      function drawCart() {
+        cartBox.innerHTML = "";
+        let t = 0;
+        cart.forEach((i) => {
+          t += i.price * i.qty;
+          cartBox.innerHTML += `
+  <div class="cart-item">
+   <span>${i.name}</span>
+   <div class="cart-controls">
+    <button onclick="chg(${i.id},-1)">−</button>
+    ${i.qty}
+    <button onclick="chg(${i.id},1)">+</button>
+    <button onclick="rem(${i.id})">❌</button>
+   </div>
+   <span>₹${i.price * i.qty}</span>
+  </div>`;
+        });
+        totalEl.textContent = t;
+        updateCartBadge();
+      }
+
+      function chg(id, v) {
+        const i = cart.find((x) => x.id === id);
+        if (!i) return;
+        i.qty += v;
+        if (i.qty <= 0) cart = cart.filter((x) => x.id !== id);
+        save();
+        drawCart();
+      }
+      function rem(id) {
+        cart = cart.filter((x) => x.id !== id);
+        save();
+        drawCart();
+      }
+      function save() {
+        localStorage.setItem("cart", JSON.stringify(cart));
+      }
+
+      function updateCartBadge() {
+        const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+        cartBadge.textContent = totalQty;
+      }
+
+      drawCart();
+    </script>
+  </body>
+</html>

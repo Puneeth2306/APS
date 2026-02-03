@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Ayyappa Mart – Smart Grocery</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --green: #0db760;
+        --yellow: #ffb703;
+        --dark: #1c1c1c;
+        --light: #f6f6f6;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Poppins;
+      }
+
+      body {
+        background: var(--light);
+        color: var(--dark);
+        scroll-behavior: smooth;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+      .content {
+        flex: 1;
+      }
+
+      /* HEADER */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 30px;
+        background: #fff;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--green);
+      }
+      .logo img {
+        width: 100px;
+        height: 100px;
+        margin-right: 10px;
+        border-radius: 50%;
+      }
+      nav a {
+        margin-left: 20px;
+        text-decoration: none;
+        color: #333;
+        font-weight: 500;
+      }
+      nav a:hover {
+        color: var(--green);
+      }
+      .cart-link {
+        position: relative;
+      }
+      .cart-badge {
+        position: absolute;
+        top: -10px;
+        right: -10px;
+        background: #ff0000;
+        color: #fff;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.8rem;
+        font-weight: bold;
+      }
+
+      /* HERO */
+      .hero {
+        height: 75vh;
+        background: linear-gradient(120deg, #0db760, #74e6b1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: #fff;
+        padding: 20px;
+      }
+      .hero-content {
+        animation: slideUp 1.2s ease forwards;
+      }
+      .hero h2 {
+        font-size: 3rem;
+      }
+      .hero p {
+        margin-top: 15px;
+        font-size: 1.1rem;
+      }
+
+      /* FOOTER */
+      footer {
+        background: #111;
+        color: #fff;
+        text-align: center;
+        padding: 20px;
+      }
+
+      /* ANIMATIONS */
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="logo">
+        <img src="ayyappa-wallpapers-15.jpg" alt="Ayyappa Mart Logo" />
+        <!-- Replace with your actual logo URL -->
+        <h1>Ayyappa Mart</h1>
+      </div>
+      <nav>
+        <a href="index1.html">Home</a>
+        <a href="categories.html">Products</a>
+        <a href="cart.html" class="cart-link"
+          >Cart <span class="cart-badge" id="cartBadge">0</span></a
+        >
+        <a href="contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <div class="content">
+      <div id="home" class="hero">
+        <div class="hero-content">
+          <h2>Fresh Groceries, Delivered Fast</h2>
+          <p>Premium shopping experience with speed & trust</p>
+        </div>
+      </div>
+    </div>
+
+    <footer>© 2026 Ayyappa Mart</footer>
+
+    <script>
+      const cartBadge = document.getElementById("cartBadge");
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+      function updateCartBadge() {
+        const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+        cartBadge.textContent = totalQty;
+      }
+
+      updateCartBadge();
+    </script>
+  </body>
+</html>
